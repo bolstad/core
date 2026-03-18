@@ -624,7 +624,10 @@ impl TestContext {
     }
 
     pub async fn pop_sent_msg_opt(&self, timeout: Duration) -> Option<SentMessage<'_>> {
-        let rev_order = true;
+        let rev_order = !self
+            .get_config_bool(Config::PopSentMsgFromHead)
+            .await
+            .unwrap();
         self.pop_sent_msg_ex(rev_order, timeout).await
     }
 
