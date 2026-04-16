@@ -476,7 +476,8 @@ impl Context {
             };
             match &quota.recent {
                 Err(e) => {
-                    ret += &escaper::encode_minimal(&e.to_string());
+                    // TODO translate "Quota".
+                    ret += &format!("Quota: {}", &*escaper::encode_minimal(&e.to_string()));
                 }
                 Ok(quota) => {
                     if quota.is_empty() {
