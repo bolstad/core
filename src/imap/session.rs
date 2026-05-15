@@ -22,6 +22,7 @@ const PREFETCH_FLAGS: &str = "(UID RFC822.SIZE BODY.PEEK[HEADER.FIELDS (\
                               X-MICROSOFT-ORIGINAL-MESSAGE-ID \
                               FROM \
                               CONTENT-TYPE \
+                              SECURE-JOIN \
                               CHAT-VERSION \
                               CHAT-IS-POST-MESSAGE \
                               AUTOCRYPT-SETUP-MESSAGE\
